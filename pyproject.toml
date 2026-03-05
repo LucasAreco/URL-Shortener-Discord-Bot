@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "url_shortener_system"
+version = "0.1.0"
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "boto3",
+    "redis",
+    "python-dotenv",
+    "discord.py",
+    "pydantic-settings",
+    "httpx"]
+
+[tool.setuptools.packages.find]
+where = ["."]
