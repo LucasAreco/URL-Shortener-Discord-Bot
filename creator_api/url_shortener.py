@@ -37,13 +37,7 @@ class UrlShortener:
         short_code = self.__encoder.encode(next_id)
         url_data = self._generate_url_data(short_code, url, expire_days)
 
-        try:
-            self.redis.add_url(short_code, url_data)
-        except:
-            pass
-
         self.database.save_url(url_data)
-
         return self.__base_url + short_code
 
 

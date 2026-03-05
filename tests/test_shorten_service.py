@@ -85,18 +85,6 @@ def test_shorten_valid_input_persists_in_db(mock_valid_setup):
     args, kwargs = m_db.save_url.call_args
     assert args[0]['long_url'] == long_url
 
-def test_shorten_valid_input_persists_in_cache(mock_valid_setup):
-    m_redis, _ , _ = mock_valid_setup
-    
-    long_url = "https://google.com"
-    response = client.post("/shorten", params={"long_url": long_url, "expires_days": 1})
-    
-    assert response.status_code == 200
-
-    m_redis.add_url.assert_called_once() 
-    args, kwargs = m_redis.add_url.call_args
-    assert args[0] == 'b'
-
 def test_shorten_url_cache_write_fails_still_returns_200(mock_valid_setup):
     m_redis, m_db, _ = mock_valid_setup
 

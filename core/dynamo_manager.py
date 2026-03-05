@@ -35,19 +35,13 @@ class DynamoManager:
             ExpressionAttributeValues={':val': amount}
     )
 
-    def get_url(self, short_id: str) -> str:
-        response = self.table.get_item(Key={'short_id': short_id})
-        item = response.get('Item')
-        if item:
-            return item["long_url"]
-        return None
-    
-    def get_stats(self, short_id) -> dict:
+    def get_url_data(self, short_id: str):
         response = self.table.get_item(Key={'short_id': short_id})
         item = response.get('Item')
         if item:
             return {"long_url": str(item["long_url"]), "clicks": int(item["clicks"]), "expire_at": float(item["expires_at"])}
         return None
+    
     
 
 
