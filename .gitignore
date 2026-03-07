@@ -1,0 +1,9 @@
+/venv
+/.env
+
+__pycache__
+
+/dynamo_data
+/redis_data
+
+*.log

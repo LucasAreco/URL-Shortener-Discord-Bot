@@ -1,0 +1,66 @@
+services:
+  dynamodb:
+    image: amazon/dynamodb-local:latest
+    container_name: dynamo_shortener
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./dynamo_data:/data
+    command: -jar DynamoDBLocal.jar -sharedDb -dbPath /data
+    
+
+  redis:
+    image: redis:8.2.5-bookworm
+    container_name: redis_shortener
+    ports:
+      - "6379:6379"
+    volumes:
+      - ./redis_data:/data
+    command: redis-server --appendonly yes
+
+  creator_api:
+    build: 
+      context: .
+      target: creator_api
+    container_name: creator_api_service
+    ports:
+      - "8001:8001"
+    env_file: .env
+    depends_on:
+      - dynamodb
+      - redis
+    volumes:
+      - .:/app
+    command: >
+      sh -c "python scripts/setup_db.py && 
+             python -m creator_api.main"
+
+  redirect_server:
+    build: 
+      context: .
+      target: redirect_server
+    container_name: redirect_service
+    ports:
+      - "80:80"
+    env_file: .env
+    depends_on:
+      - redis
+      - dynamodb
+    volumes:
+      - .:/app
+    command: python -m redirect_server.main
+  
+  discord_bot:
+    build:
+      context: .
+      target: discord_bot
+    container_name: discord_bot
+    env_file: .env
+    depends_on:
+      - redis
+      - dynamodb
+      - redirect_server
+      - creator_api
+    volumes:
+      - .:/app
+    command: python -m bot
