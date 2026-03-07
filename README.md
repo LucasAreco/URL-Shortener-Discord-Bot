@@ -6,6 +6,7 @@ This project allows users to shorten any URL, request information about the numb
 
 # Architecture
 ![components](img/components.png)
+
 The architecture is based on an microservices architecture.  First, it includes a Discord bot service that interacts with the shortener service and the redirect service. 
 
 The first one takes a global counter from Redis to create shortened URLs and saves them in DynamoDB. The second one redirects users based on the shortened URL ID. The long URL can be retrieved from Redis if it is visited frequently; otherwise, it is retrived from DynamoDB. Also, redirect service can provide information about the URL such as number of clicks and how many days are left before it expires.
