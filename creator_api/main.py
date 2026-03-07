@@ -52,9 +52,9 @@ def get_shortener_service(
 @app.post("/shorten")
 async def shorten(long_url: str, expires_days: int, shortener: UrlShortener = Depends(get_shortener_service)):
     try:
-        shorten_url = shortener.shorten(long_url, expires_days)
+        shortened_url = shortener.shorten(long_url, expires_days)
         logger.info(f"URL successfully shortened")
-        return {"shorten_url": shorten_url}
+        return {"shorten_url": shortened_url}
     except ValueError as ve:
         logger.warning(f"Invalid parameters provided: {str(ve)}")
         raise HTTPException(status_code=422, detail=str(ve))

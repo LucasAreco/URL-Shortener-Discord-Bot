@@ -48,8 +48,8 @@ async def shorten(interaction: ds.Interaction, url: str, expires_days: int):
     try:
         response = await http_client.post(SHORTENER_URL_ENDPOINT, params=params)
         if response.status_code == 200:
-            shorten_url = response.json().get('shorten_url')
-            await interaction.followup.send(f"Che {interaction.user.mention}, tu url corta fue generada: {shorten_url}")
+            shortened_url = response.json().get('shorten_url')
+            await interaction.followup.send(f"Che {interaction.user.mention}, tu url corta fue generada: {shortened_url}")
         elif response.status_code == 422:
                 await interaction.followup.send(f"{interaction.user.mention}, los valores ingresados no son válidos.")
         else: 
