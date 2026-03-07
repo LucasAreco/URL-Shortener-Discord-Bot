@@ -28,18 +28,18 @@ class DynamoManager:
             }
         )
 
-    def update_clicks(self, short_id: str, amount: int):
+    def update_clicks(self, short_id: str, number: int):
         self.table.update_item(
             Key={'short_id': short_id},
             UpdateExpression="ADD clicks :val",
-            ExpressionAttributeValues={':val': amount}
+            ExpressionAttributeValues={':val': number}
     )
 
     def get_url_data(self, short_id: str):
         response = self.table.get_item(Key={'short_id': short_id})
         item = response.get('Item')
         if item:
-            return {"long_url": str(item["long_url"]), "clicks": int(item["clicks"]), "expire_at": float(item["expires_at"])}
+            return {"long_url": str(item["long_url"]), "clicks": int(item["clicks"]), "expires_at": float(item["expires_at"])}
         return None
     
     

@@ -44,6 +44,10 @@ class RedirectService:
         try:
             stats = self.__db.get_url_data(short_id)
             if stats:
+                try:
+                    self.__redis.add_url(short_id, stats)
+                except Exception as e:
+                    print(f"Error llenando caché: {e}")
                 return stats
         except:
             raise HTTPException(status_code=503, detail="Service unavailable (Database error)")

@@ -33,7 +33,7 @@ class RedisManager:
         if long_url:
             clicks = self.__redis_client.hget(short_id, 'clicks')
             expires_at = self.__redis_client.hget(short_id, 'expires_at')
-            return {"long_url": long_url, "clicks": clicks, "expire_at": expires_at}
+            return {"long_url": long_url, "clicks": int(clicks), "expires_at": float(expires_at)}
         
 
     def increment_clicks(self, short_id: str) -> int:

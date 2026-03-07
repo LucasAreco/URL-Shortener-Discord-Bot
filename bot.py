@@ -75,7 +75,7 @@ async def info(interaction: ds.Interaction, url_id: str):
             json_response = response.json()
             long_url = json_response.get('long_url')
             clicks = json_response.get('clicks')
-            seconds_left = float(json_response.get('expire_at')) - int(time.time())
+            seconds_left = float(json_response.get('expires_at')) - int(time.time())
             expire_info = create_expire_info(seconds_left)
             await interaction.followup.send(f"**URL:** {long_url}\n**Clicks: {clicks}**\n{expire_info}")
         else:
